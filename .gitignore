@@ -1,0 +1,23 @@
+# Runtime data
+data/
+
+# Generated RAG index (rebuilt by make ingest)
+rag/chunks.jsonl
+rag/index/
+
+# Eval reports (generated — check in if you want history)
+eval/reports/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Env
+.env
+
+# macOS
+.DS_Store

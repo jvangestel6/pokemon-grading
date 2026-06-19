@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PokéGrade</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d1a;
+    --surface: #1a1a2e;
+    --surface2: #16213e;
+    --border: #2a2a4a;
+    --gold: #f0c040;
+    --gold-dim: #b08c28;
+    --text: #e8e8f0;
+    --text-dim: #8888aa;
+    --green: #4ade80;
+    --yellow: #facc15;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --radius: 10px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+  }
+
+  header .subtitle {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-left: auto;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 0;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .left-panel {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .right-panel {
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  .panel-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  /* Drop zone */
+  .dropzone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--surface2);
+    position: relative;
+  }
+
+  .dropzone.dragover {
+    border-color: var(--gold);
+    background: rgba(240, 192, 64, 0.06);
+  }
+
+  .dropzone input[type=file] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .dropzone .dz-icon { font-size: 2.5rem; margin-bottom: 8px; }
+  .dropzone .dz-label { font-size: 0.9rem; color: var(--text-dim); }
+  .dropzone .dz-hint { font-size: 0.75rem; color: var(--text-dim); margin-top: 4px; }
+
+  .preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 8px;
+  }
+
+  .preview-item {
+    position: relative;
+    aspect-ratio: 2/3;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+  }
+
+  .preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .preview-item .role-badge {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    background: rgba(0,0,0,0.75);
+    color: var(--gold);
+    font-size: 0.6rem;
+    font-weight: 600;
+    padding: 2px 5px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .preview-item .remove-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(0,0,0,0.7);
+    border: none;
+    color: var(--red);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Form */
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 0.75rem; color: var(--text-dim); font-weight: 500; }
+  .form-group input, .form-group textarea {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: var(--text);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+
+  .btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #0d0d1a;
+    width: 100%;
+  }
+  .btn-primary:hover:not(:disabled) { opacity: 0.9; }
+
+  /* Status banner */
+  .status-banner {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* History list */
+  .history-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .history-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .history-card:hover { border-color: var(--gold-dim); background: var(--surface2); }
+
+  .history-card .hc-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .history-card .hc-meta {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .history-card .hc-probs {
+    text-align: right;
+  }
+
+  .prob-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .prob-pill.high { background: rgba(74, 222, 128, 0.15); color: var(--green); }
+  .prob-pill.mid  { background: rgba(250, 204, 21, 0.15);  color: var(--yellow); }
+  .prob-pill.low  { background: rgba(248, 113, 113, 0.15); color: var(--red); }
+  .prob-pill.none { background: rgba(136, 136, 170, 0.1);  color: var(--text-dim); }
+
+  .badge-processing { color: var(--blue); font-size: 0.72rem; }
+  .badge-error      { color: var(--red);  font-size: 0.72rem; }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 16px;
+    z-index: 100;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.hidden { display: none; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 780px;
+    padding: 28px;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .modal-subtitle { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 20px; }
+
+  .modal-images {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+
+  .modal-images img {
+    height: 160px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  /* Grade probabilities */
+  .grade-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .grade-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .grade-box .gb-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .grade-box .gb-prob {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .grade-box .gb-conf {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .cannot-grade-banner {
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid var(--red);
+    color: var(--red);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  /* Per-criterion table */
+  .criteria-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin-bottom: 20px;
+  }
+
+  .criteria-table th {
+    text-align: left;
+    color: var(--text-dim);
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .criteria-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .criteria-table tr:last-child td { border-bottom: none; }
+
+  .score-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .score-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  .score-label { font-weight: 700; min-width: 28px; }
+
+  .evidence-text { color: var(--text-dim); font-size: 0.78rem; line-height: 1.45; }
+
+  /* Reasoning */
+  .reasoning-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+    white-space: pre-wrap;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-top: 18px;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--text-dim);
+    padding: 48px 0;
+    font-size: 0.9rem;
+  }
+
+  .image-issues {
+    background: rgba(250, 204, 21, 0.08);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    color: var(--yellow);
+    margin-bottom: 14px;
+  }
+
+  /* Reviewer verdict */
+  .verdict-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .verdict-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .verdict-badge.accept  { background: rgba(74,222,128,0.15); color: var(--green); }
+  .verdict-badge.tweak   { background: rgba(250,204,21,0.15);  color: var(--yellow); }
+  .verdict-badge.discount { background: rgba(248,113,113,0.15); color: var(--red); }
+
+  .failure-tag {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    background: rgba(248,113,113,0.1);
+    color: var(--red);
+    border: 1px solid rgba(248,113,113,0.3);
+  }
+
+  .reviewer-notes {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+
+  .agent-section-header {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gold-dim);
+    margin-top: 20px;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (max-width: 720px) {
+    .layout { grid-template-columns: 1fr; }
+    .left-panel { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="dz-icon" style="font-size:1.6rem">&#9889;</div>
+  <h1>PokéGrade</h1>
+  <span class="subtitle">PSA &amp; ACE 10 probability estimator</span>
+</header>
+
+<div class="layout">
+
+  <!-- LEFT: upload form -->
+  <div class="left-panel">
+    <div>
+      <div class="panel-title">Submit a card</div>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/*" multiple>
+        <div class="dz-icon">&#128247;</div>
+        <div class="dz-label">Drop card photos here or click to browse</div>
+        <div class="dz-hint">Front + back recommended &bull; PNG, JPG, WEBP</div>
+      </div>
+    </div>
+
+    <div class="preview-grid" id="previewGrid"></div>
+
+    <div class="form-group">
+      <label for="cardName">Card name (optional)</label>
+      <input type="text" id="cardName" placeholder="e.g. Charizard">
+    </div>
+
+    <div class="form-group">
+      <label for="setName">Set (optional)</label>
+      <input type="text" id="setName" placeholder="e.g. Base Set">
+    </div>
+
+    <button class="btn btn-primary" id="submitBtn" disabled>Analyze card</button>
+
+    <div id="statusBanner" class="status-banner" style="display:none">
+      <div class="spinner" id="statusSpinner" style="display:none"></div>
+      <span id="statusText"></span>
+    </div>
+  </div>
+
+  <!-- RIGHT: history -->
+  <div class="right-panel">
+    <div class="panel-title">History</div>
+    <div class="history-list" id="historyList">
+      <div class="empty-state">No submissions yet.<br>Drop a card photo to get started.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Detail modal -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" id="modalClose">&#x2715;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  // ── State ──────────────────────────────────────────────────────────────────
+  let selectedFiles = [];
+  let activePolls = {};   // submission_id → intervalId
+
+  // ── Drop zone ──────────────────────────────────────────────────────────────
+  const dropzone   = document.getElementById('dropzone');
+  const fileInput  = document.getElementById('fileInput');
+  const previewGrid = document.getElementById('previewGrid');
+  const submitBtn  = document.getElementById('submitBtn');
+
+  dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    addFiles([...e.dataTransfer.files]);
+  });
+  fileInput.addEventListener('change', () => addFiles([...fileInput.files]));
+
+  function addFiles(files) {
+    files.filter(f => f.type.startsWith('image/')).forEach(f => {
+      if (!selectedFiles.find(x => x.name === f.name && x.size === f.size)) {
+        selectedFiles.push(f);
+      }
+    });
+    renderPreviews();
+    fileInput.value = '';
+  }
+
+  function removeFile(idx) {
+    selectedFiles.splice(idx, 1);
+    renderPreviews();
+  }
+
+  const ROLES = ['Front', 'Back', 'Angled'];
+
+  function renderPreviews() {
+    previewGrid.innerHTML = '';
+    selectedFiles.forEach((f, i) => {
+      const url = URL.createObjectURL(f);
+      const el = document.createElement('div');
+      el.className = 'preview-item';
+      el.innerHTML = `
+        <img src="${url}" alt="${f.name}">
+        <span class="role-badge">${ROLES[i] || 'Extra'}</span>
+        <button class="remove-btn" data-idx="${i}" title="Remove">&#x2715;</button>
+      `;
+      el.querySelector('.remove-btn').addEventListener('click', () => removeFile(i));
+      previewGrid.appendChild(el);
+    });
+    submitBtn.disabled = selectedFiles.length === 0;
+  }
+
+  // ── Submit ─────────────────────────────────────────────────────────────────
+  submitBtn.addEventListener('click', async () => {
+    if (!selectedFiles.length) return;
+    submitBtn.disabled = true;
+
+    const fd = new FormData();
+    selectedFiles.forEach(f => fd.append('images', f));
+    const cardName = document.getElementById('cardName').value.trim();
+    const setName  = document.getElementById('setName').value.trim();
+    if (cardName) fd.append('card_name', cardName);
+    if (setName)  fd.append('set_name', setName);
+
+    showStatus('Uploading...', true);
+
+    try {
+      const res = await fetch('/api/submissions', { method: 'POST', body: fd });
+      if (!res.ok) throw new Error(await res.text());
+      const { submission_id } = await res.json();
+
+      // Reset form
+      selectedFiles = [];
+      renderPreviews();
+      document.getElementById('cardName').value = '';
+      document.getElementById('setName').value = '';
+
+      showStatus('Analyzing with proposer agent...', true);
+      pollSubmission(submission_id, true);
+      refreshHistory();
+    } catch (err) {
+      showStatus('Error: ' + err.message, false);
+      submitBtn.disabled = false;
+    }
+  });
+
+  function showStatus(msg, spinning) {
+    const banner = document.getElementById('statusBanner');
+    const spinner = document.getElementById('statusSpinner');
+    const text = document.getElementById('statusText');
+    banner.style.display = 'flex';
+    spinner.style.display = spinning ? 'block' : 'none';
+    text.textContent = msg;
+  }
+
+  function hideStatus() {
+    document.getElementById('statusBanner').style.display = 'none';
+  }
+
+  // ── Polling ────────────────────────────────────────────────────────────────
+  function pollSubmission(subId, isCurrentSubmission) {
+    if (activePolls[subId]) return;
+    activePolls[subId] = setInterval(async () => {
+      try {
+        const res = await fetch(`/api/submissions/${subId}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.final_grade) {
+          clearInterval(activePolls[subId]);
+          delete activePolls[subId];
+          refreshHistory();
+          if (isCurrentSubmission) {
+            const status = data.final_grade.status;
+            if (status === 'graded') {
+              const psa = Math.round((data.final_grade.psa_10_probability || 0) * 100);
+              hideStatus();
+              showStatus(`Done! PSA 10: ${psa}%  —  click the card in history to see details.`, false);
+            } else if (status === 'cannot_grade') {
+              hideStatus();
+              showStatus('Cannot grade — image quality insufficient. Click in history for details.', false);
+            } else {
+              hideStatus();
+              showStatus('An error occurred during grading. Click in history for details.', false);
+            }
+            submitBtn.disabled = false;
+          }
+        }
+      } catch (_) {}
+    }, 2000);
+  }
+
+  // ── History ────────────────────────────────────────────────────────────────
+  async function refreshHistory() {
+    const res = await fetch('/api/submissions');
+    if (!res.ok) return;
+    const subs = await res.json();
+    renderHistory(subs);
+    // Ensure we're polling any in-progress submissions
+    subs.forEach(s => {
+      if (!s.status) pollSubmission(s.id, false);
+    });
+  }
+
+  function probClass(p) {
+    if (p === null || p === undefined) return 'none';
+    if (p >= 0.7) return 'high';
+    if (p >= 0.4) return 'mid';
+    return 'low';
+  }
+
+  function probLabel(p) {
+    if (p === null || p === undefined) return '—';
+    return Math.round(p * 100) + '%';
+  }
+
+  function renderHistory(subs) {
+    const list = document.getElementById('historyList');
+    if (!subs.length) {
+      list.innerHTML = '<div class="empty-state">No submissions yet.<br>Drop a card photo to get started.</div>';
+      return;
+    }
+    list.innerHTML = '';
+    subs.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'history-card';
+      const name = s.card_name || 'Unknown card';
+      const set = s.set_name ? ` · ${s.set_name}` : '';
+      const date = new Date(s.created_at + 'Z').toLocaleString();
+      let probsHtml = '';
+      if (!s.status) {
+        probsHtml = `<span class="badge-processing">&#8987; Analyzing...</span>`;
+      } else if (s.status === 'graded') {
+        probsHtml = `
+          <div style="margin-bottom:3px"><span class="prob-pill ${probClass(s.psa_10_probability)}">PSA ${probLabel(s.psa_10_probability)}</span></div>
+          <div><span class="prob-pill ${probClass(s.ace_10_probability)}">ACE ${probLabel(s.ace_10_probability)}</span></div>`;
+      } else if (s.status === 'cannot_grade') {
+        probsHtml = `<span class="prob-pill low">Cannot grade</span>`;
+      } else {
+        probsHtml = `<span class="badge-error">Error</span>`;
+      }
+      el.innerHTML = `
+        <div>
+          <div class="hc-name">${escHtml(name)}</div>
+          <div class="hc-meta">${escHtml(set ? set.slice(3) : '')}${set ? ' · ' : ''}${date}</div>
+        </div>
+        <div class="hc-probs">${probsHtml}</div>
+      `;
+      el.addEventListener('click', () => openDetail(s.id));
+      list.appendChild(el);
+    });
+  }
+
+  // ── Detail modal ───────────────────────────────────────────────────────────
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOverlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  });
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.add('hidden');
+    document.getElementById('modalBody').innerHTML = '';
+  }
+
+  async function openDetail(subId) {
+    const res = await fetch(`/api/submissions/${subId}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    renderModal(data);
+    document.getElementById('modalOverlay').classList.remove('hidden');
+  }
+
+  function scoreColor(s) {
+    if (s >= 9.5) return 'var(--green)';
+    if (s >= 8.5) return 'var(--yellow)';
+    return 'var(--red)';
+  }
+
+  function renderModal(data) {
+    const fg = data.final_grade;
+    const proposerAp = data.appraisals?.find(a => a.role === 'proposer');
+    const reviewerAp = data.appraisals?.find(a => a.role === 'reviewer');
+    const appraisal  = proposerAp?.raw_response;   // parsed proposer JSON
+    const review     = reviewerAp?.raw_response;   // parsed reviewer JSON
+
+    const name = data.card_name || 'Unknown card';
+    const set  = data.set_name ? ` · ${data.set_name}` : '';
+    const date = new Date(data.created_at + 'Z').toLocaleString();
+    const phase = reviewerAp ? 'Phase 3 (proposer + reviewer)' : 'Phase 1 (proposer only)';
+
+    let imagesHtml = '';
+    if (data.images?.length) {
+      imagesHtml = `<div class="modal-images">` +
+        data.images.map(img =>
+          `<img src="${escHtml(img.url || '')}" alt="${escHtml(img.role || 'image')}" title="${escHtml(img.role || '')}">`
+        ).join('') +
+        `</div>`;
+    }
+
+    // ── Final grade block ────────────────────────────────────────────────────
+    let gradeHtml = '';
+    if (!fg) {
+      gradeHtml = `<div class="status-banner"><div class="spinner"></div><span>Analyzing card...</span></div>`;
+    } else if (fg.status === 'cannot_grade') {
+      gradeHtml = `<div class="cannot-grade-banner">&#9888; Cannot grade — ${escHtml(fg.notes || 'Image quality insufficient')}</div>`;
+      if (appraisal?.image_quality?.issues?.length) {
+        gradeHtml += `<div class="image-issues"><strong>Issues detected:</strong> ${appraisal.image_quality.issues.map(escHtml).join(', ')}</div>`;
+      }
+    } else if (fg.status === 'error') {
+      gradeHtml = `<div class="cannot-grade-banner">&#10060; Error: ${escHtml(fg.notes || 'Unknown error')}</div>`;
+    } else {
+      const psaP  = fg.psa_10_probability;
+      const aceP  = fg.ace_10_probability;
+      const conf  = review?.corrected?.overall_confidence || appraisal?.overall_confidence || '';
+      gradeHtml = `
+        <div class="grade-row">
+          <div class="grade-box">
+            <div class="gb-label">PSA 10 Probability</div>
+            <div class="gb-prob" style="color:${probColorVal(psaP)}">${probLabel(psaP)}</div>
+            <div class="gb-conf">${escHtml(conf)} confidence</div>
+          </div>
+          <div class="grade-box">
+            <div class="gb-label">ACE 10 Probability</div>
+            <div class="gb-prob" style="color:${probColorVal(aceP)}">${probLabel(aceP)}</div>
+            <div class="gb-conf">${escHtml(conf)} confidence</div>
+          </div>
+        </div>`;
+    }
+
+    // ── Reviewer verdict block ───────────────────────────────────────────────
+    let reviewerHtml = '';
+    if (review) {
+      const verdict = review.verdict || 'accept';
+      const modes   = review.failure_modes_detected || [];
+      const notes   = review.notes || '';
+      const corrReason = review.corrected?.reason || '';
+
+      const modesHtml = modes.length
+        ? modes.map(m => `<span class="failure-tag">${escHtml(m.replace(/_/g,' '))}</span>`).join(' ')
+        : '';
+
+      const verdictLabel = { accept: 'Accepted', tweak: 'Tweaked', discount: 'Discounted' }[verdict] || verdict;
+
+      reviewerHtml = `
+        <div class="agent-section-header">Reviewer verdict</div>
+        <div class="verdict-row">
+          <span class="verdict-badge ${verdict}">${verdictLabel}</span>
+          ${modesHtml}
+        </div>
+        ${corrReason && verdict !== 'accept' ? `<div class="reviewer-notes"><strong>Correction:</strong> ${escHtml(corrReason)}</div>` : ''}
+        ${notes ? `<div class="reviewer-notes">${escHtml(notes)}</div>` : ''}
+      `;
+    }
+
+    // ── Proposer per-criterion table ─────────────────────────────────────────
+    let criteriaHtml = '';
+    if (appraisal?.per_criterion) {
+      const pc = appraisal.per_criterion;
+      const rows = ['centering', 'corners', 'edges', 'surface'].map(k => {
+        const c = pc[k];
+        if (!c) return '';
+        const sc  = typeof c.score === 'number' ? c.score : 0;
+        const pct = Math.round(sc * 10);
+        return `<tr>
+          <td style="text-transform:capitalize;font-weight:600">${k}</td>
+          <td>
+            <div class="score-bar-wrap">
+              <div class="score-bar">
+                <div class="score-bar-fill" style="width:${pct}%;background:${scoreColor(sc)}"></div>
+              </div>
+              <span class="score-label" style="color:${scoreColor(sc)}">${sc.toFixed(1)}</span>
+            </div>
+          </td>
+          <td class="evidence-text">${escHtml(c.evidence || '')}</td>
+        </tr>`;
+      }).join('');
+      criteriaHtml = `
+        <div class="agent-section-header">Proposer — per-criterion scores</div>
+        <table class="criteria-table">
+          <thead><tr><th>Criterion</th><th>Score</th><th>Evidence</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    // ── Proposer reasoning ───────────────────────────────────────────────────
+    let reasoningHtml = '';
+    if (appraisal?.reasoning) {
+      reasoningHtml = `
+        <div class="agent-section-header">Proposer reasoning</div>
+        <div class="reasoning-box">${escHtml(appraisal.reasoning)}</div>`;
+    }
+
+    let imageIssuesHtml = '';
+    if (appraisal?.image_quality?.issues?.length && fg?.status !== 'cannot_grade') {
+      imageIssuesHtml = `
+        <div class="image-issues" style="margin-bottom:14px">
+          <strong>Image issues noted:</strong> ${appraisal.image_quality.issues.map(escHtml).join(', ')}
+        </div>`;
+    }
+
+    document.getElementById('modalBody').innerHTML = `
+      <div class="modal-title">${escHtml(name)}</div>
+      <div class="modal-subtitle">${escHtml(set ? set.slice(3) : 'No set')} &bull; ${date} &bull; ${phase}</div>
+      ${imagesHtml}
+      ${gradeHtml}
+      ${imageIssuesHtml}
+      ${reviewerHtml}
+      ${criteriaHtml}
+      ${reasoningHtml}
+    `;
+  }
+
+  function probColorVal(p) {
+    if (p === null || p === undefined) return 'var(--text-dim)';
+    if (p >= 0.7) return 'var(--green)';
+    if (p >= 0.4) return 'var(--yellow)';
+    return 'var(--red)';
+  }
+
+  function escHtml(s) {
+    if (s === null || s === undefined) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ── Init ───────────────────────────────────────────────────────────────────
+  refreshHistory();
+  setInterval(refreshHistory, 5000);
+</script>
+</body>
+</html>

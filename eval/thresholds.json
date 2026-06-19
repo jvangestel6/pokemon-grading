@@ -1,0 +1,14 @@
+{
+  "_comment": "Gate thresholds — edit freely, then run 'make set-baseline' after a clean eval run.",
+
+  "baseline_run_id": null,
+
+  "checks": {
+    "brier_psa_max_delta":          0.05,
+    "brier_ace_max_delta":          0.05,
+    "accuracy_psa_min_delta":      -0.05,
+    "false_conf_rate_max_delta":    0.10,
+    "cannot_grade_max_fraction":    0.30,
+    "hallucination_catch_rate_min": 0.60
+  }
+}

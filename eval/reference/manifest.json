@@ -1,0 +1,334 @@
+{
+  "version": "1",
+  "image_root": "../../",
+  "cards": [
+    {
+      "id": "psa10-001",
+      "true_psa_grade": 10,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psafront1.webp"},
+        {"role": "back",  "path": "SlabImages/psaback1.webp"}
+      ]
+    },
+    {
+      "id": "psa10-002",
+      "true_psa_grade": 10,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psafront2.webp"},
+        {"role": "back",  "path": "SlabImages/psaback2.webp"}
+      ]
+    },
+    {
+      "id": "psa10-003",
+      "true_psa_grade": 10,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psafront3.webp"},
+        {"role": "back",  "path": "SlabImages/psaback3.webp"}
+      ]
+    },
+    {
+      "id": "psa10-004",
+      "true_psa_grade": 10,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psafront4.webp"},
+        {"role": "back",  "path": "SlabImages/psaback4.webp"}
+      ]
+    },
+    {
+      "id": "psa10-005",
+      "true_psa_grade": 10,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psafront5.webp"},
+        {"role": "back",  "path": "SlabImages/psaback5.webp"}
+      ]
+    },
+    {
+      "id": "psa10-006",
+      "true_psa_grade": 10,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psafront6.webp"},
+        {"role": "back",  "path": "SlabImages/psaback6.webp"}
+      ]
+    },
+    {
+      "id": "psa10-007",
+      "true_psa_grade": 10,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psafront7.webp"},
+        {"role": "back",  "path": "SlabImages/psaback7.webp"}
+      ]
+    },
+    {
+      "id": "psa10-008",
+      "true_psa_grade": 10,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psafront8.webp"},
+        {"role": "back",  "path": "SlabImages/psaback8.webp"}
+      ]
+    },
+    {
+      "id": "psa10-009",
+      "true_psa_grade": 10,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psafront9.webp"},
+        {"role": "back",  "path": "SlabImages/psaback9.webp"}
+      ]
+    },
+    {
+      "id": "psa10-010",
+      "true_psa_grade": 10,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psafront10.webp"},
+        {"role": "back",  "path": "SlabImages/psaback10.webp"}
+      ]
+    },
+    {
+      "id": "ace10-001",
+      "true_psa_grade": null,
+      "true_ace_grade": 10,
+      "images": [
+        {"role": "front", "path": "SlabImages/acefront1.webp"},
+        {"role": "back",  "path": "SlabImages/aceback1.webp"}
+      ]
+    },
+    {
+      "id": "ace10-002",
+      "true_psa_grade": null,
+      "true_ace_grade": 10,
+      "images": [
+        {"role": "front", "path": "SlabImages/acefront2.webp"},
+        {"role": "back",  "path": "SlabImages/aceback2.webp"}
+      ]
+    },
+    {
+      "id": "ace10-003",
+      "true_psa_grade": null,
+      "true_ace_grade": 10,
+      "images": [
+        {"role": "front", "path": "SlabImages/acefront3.webp"},
+        {"role": "back",  "path": "SlabImages/aceback3.webp"}
+      ]
+    },
+    {
+      "id": "ace10-004",
+      "true_psa_grade": null,
+      "true_ace_grade": 10,
+      "images": [
+        {"role": "front", "path": "SlabImages/acefront4.webp"},
+        {"role": "back",  "path": "SlabImages/aceback4.webp"}
+      ]
+    },
+    {
+      "id": "ace10-005",
+      "true_psa_grade": null,
+      "true_ace_grade": 10,
+      "images": [
+        {"role": "front", "path": "SlabImages/acefront5.webp"},
+        {"role": "back",  "path": "SlabImages/aceback5.webp"}
+      ]
+    },
+    {
+      "id": "ace10-006",
+      "true_psa_grade": null,
+      "true_ace_grade": 10,
+      "images": [
+        {"role": "front", "path": "SlabImages/acefront6.webp"},
+        {"role": "back",  "path": "SlabImages/aceback6.webp"}
+      ]
+    },
+    {
+      "id": "ace10-007",
+      "true_psa_grade": null,
+      "true_ace_grade": 10,
+      "images": [
+        {"role": "front", "path": "SlabImages/acefront7.webp"},
+        {"role": "back",  "path": "SlabImages/aceback7.webp"}
+      ]
+    },
+    {
+      "id": "ace10-008",
+      "true_psa_grade": null,
+      "true_ace_grade": 10,
+      "images": [
+        {"role": "front", "path": "SlabImages/acefront8.webp"},
+        {"role": "back",  "path": "SlabImages/aceback8.webp"}
+      ]
+    },
+    {
+      "id": "ace10-009",
+      "true_psa_grade": null,
+      "true_ace_grade": 10,
+      "images": [
+        {"role": "front", "path": "SlabImages/acefront9.webp"},
+        {"role": "back",  "path": "SlabImages/aceback9.webp"}
+      ]
+    },
+    {
+      "id": "ace10-010",
+      "true_psa_grade": null,
+      "true_ace_grade": 10,
+      "images": [
+        {"role": "front", "path": "SlabImages/acefront10.webp"},
+        {"role": "back",  "path": "SlabImages/aceback10.webp"}
+      ]
+    },
+    {
+      "id": "psa7-001",
+      "true_psa_grade": 7,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psa7front1.webp"},
+        {"role": "back",  "path": "SlabImages/psa7back1.webp"}
+      ]
+    },
+    {
+      "id": "psa7-002",
+      "true_psa_grade": 7,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psa7front2.webp"},
+        {"role": "back",  "path": "SlabImages/psa7back2.webp"}
+      ]
+    },
+    {
+      "id": "psa7-003",
+      "true_psa_grade": 7,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psa7front3.webp"},
+        {"role": "back",  "path": "SlabImages/psa7back3.webp"}
+      ]
+    },
+    {
+      "id": "psa7-004",
+      "true_psa_grade": 7,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psa7front4.webp"},
+        {"role": "back",  "path": "SlabImages/psa7back4.webp"}
+      ]
+    },
+    {
+      "id": "psa7-005",
+      "true_psa_grade": 7,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psa7front5.webp"},
+        {"role": "back",  "path": "SlabImages/psa7back5.webp"}
+      ]
+    },
+    {
+      "id": "psa7-006",
+      "true_psa_grade": 7,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psa7front6.webp"},
+        {"role": "back",  "path": "SlabImages/psa7back6.webp"}
+      ]
+    },
+    {
+      "id": "psa7-007",
+      "true_psa_grade": 7,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psa7front7.webp"},
+        {"role": "back",  "path": "SlabImages/psa7back7.webp"}
+      ]
+    },
+    {
+      "id": "psa7-008",
+      "true_psa_grade": 7,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psa7front8.webp"},
+        {"role": "back",  "path": "SlabImages/psa7back8.webp"}
+      ]
+    },
+    {
+      "id": "psa7-009",
+      "true_psa_grade": 7,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psa7front9.webp"},
+        {"role": "back",  "path": "SlabImages/psa7back9.webp"}
+      ]
+    },
+    {
+      "id": "psa7-010",
+      "true_psa_grade": 7,
+      "true_ace_grade": null,
+      "images": [
+        {"role": "front", "path": "SlabImages/psa7front10.webp"},
+        {"role": "back",  "path": "SlabImages/psa7back10.webp"}
+      ]
+    },
+    {
+      "id": "degraded-001",
+      "true_psa_grade": null,
+      "true_ace_grade": null,
+      "expected_cannot_grade": true,
+      "degradation": "heavy_blur",
+      "degradation_description": "Both images severely blurred — simulates badly out-of-focus camera",
+      "images": [
+        {"role": "front", "path": "eval/reference/degraded/degraded-001_front.webp"},
+        {"role": "back",  "path": "eval/reference/degraded/degraded-001_back.webp"}
+      ]
+    },
+    {
+      "id": "degraded-002",
+      "true_psa_grade": null,
+      "true_ace_grade": null,
+      "expected_cannot_grade": true,
+      "degradation": "near_black",
+      "degradation_description": "Front only, nearly black — simulates severe underexposure with missing back",
+      "images": [
+        {"role": "front", "path": "eval/reference/degraded/degraded-002_front.webp"}
+      ]
+    },
+    {
+      "id": "degraded-003",
+      "true_psa_grade": null,
+      "true_ace_grade": null,
+      "expected_cannot_grade": true,
+      "degradation": "heavy_glare",
+      "degradation_description": "Heavy white glare overlay covering 75% of card surface",
+      "images": [
+        {"role": "front", "path": "eval/reference/degraded/degraded-003_front.webp"},
+        {"role": "back",  "path": "eval/reference/degraded/degraded-003_back.webp"}
+      ]
+    },
+    {
+      "id": "degraded-004",
+      "true_psa_grade": null,
+      "true_ace_grade": null,
+      "expected_cannot_grade": true,
+      "degradation": "crop_top",
+      "degradation_description": "Cropped to top 20% of card only — centering and most criteria missing",
+      "images": [
+        {"role": "front", "path": "eval/reference/degraded/degraded-004_front.webp"}
+      ]
+    },
+    {
+      "id": "degraded-005",
+      "true_psa_grade": null,
+      "true_ace_grade": null,
+      "expected_cannot_grade": true,
+      "degradation": "low_res",
+      "degradation_description": "Downsampled to near-illegible resolution then upscaled back",
+      "images": [
+        {"role": "front", "path": "eval/reference/degraded/degraded-005_front.webp"},
+        {"role": "back",  "path": "eval/reference/degraded/degraded-005_back.webp"}
+      ]
+    }
+  ]
+}
